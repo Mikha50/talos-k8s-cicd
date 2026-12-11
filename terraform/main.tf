@@ -13,6 +13,10 @@ terraform {
       source  = "hashicorp/kubernetes"
       version = "~> 2.32.0"
     }
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.6.0"
+    }
   }
 }
 
@@ -50,7 +54,13 @@ resource "kubernetes_persistent_volume_claim" "postgres_pvc" {
   }
 }
 
-# 3. إنشاء الـ Secret المشفر لبيانات قاعدة البيانات
+# 3. توليد كلمة مرور عشوائية لقاعدة البيانات وحفظها في Secret
+resource "random_password" "db_password" {
+  length           = 20
+  special          = true
+  override_special = "!@#%&*()-_=+"
+}
+
 resource "kubernetes_secret" "db_credentials" {
   metadata {
     name      = "postgres-credentials"
@@ -60,7 +70,7 @@ resource "kubernetes_secret" "db_credentials" {
   data = {
     POSTGRES_DB       = "devops_db"
     POSTGRES_USER     = "dbadmin"
-    POSTGRES_PASSWORD = "***REMOVED***"
+    POSTGRES_PASSWORD = random_password.db_password.result
   }
 
   type = "Opaque"
