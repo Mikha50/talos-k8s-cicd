@@ -14,7 +14,7 @@ data:
     DB_HOST = os.environ.get("POSTGRES_HOST", "postgres-service")
     DB_NAME = os.environ.get("POSTGRES_DB", "devops_db")
     DB_USER = os.environ.get("POSTGRES_USER", "dbadmin")
-    DB_PASS = os.environ.get("POSTGRES_PASSWORD", "***REMOVED***")
+    DB_PASS = os.environ.get("POSTGRES_PASSWORD", "POSTGRES_PASSWORD")
     NODE_NAME = os.environ.get("NODE_NAME", "Unknown-Node")
     POD_NAME = os.environ.get("POD_NAME", "Unknown-Pod")
 
